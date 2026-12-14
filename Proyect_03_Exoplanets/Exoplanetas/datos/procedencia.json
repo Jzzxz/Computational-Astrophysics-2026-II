@@ -1,0 +1,13 @@
+{
+  "fecha_utc": "2026-12-05",
+  "sha256": "84b5bdc4302fafdeb6e9d3e9228394385e290d0f5acbbf94099c348ac1f03516",
+  "servicio": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+  "consulta_equivalente": "select pl_name,hostname,discoverymethod,disc_year,pl_controv_flag,pl_orbper,pl_orbperlim,pl_orbsmax,pl_orbsmaxlim,pl_rade,pl_radelim,pl_radeerr1,pl_radeerr2,pl_rade_reflink,pl_bmasse,pl_bmasselim,pl_bmasseerr1,pl_bmasseerr2,pl_bmassprov,pl_bmasse_reflink,pl_eqt,pl_eqtlim,st_spectype,st_mass,st_masslim,st_rad,st_teff,sy_snum,tran_flag from pscomppars where disc_year <= 2025 order by pl_name",
+  "origen": "TAP CSV",
+  "semilla": 271828,
+  "filas_brutas": 6090,
+  "censo": 6032,
+  "ajuste": 1479,
+  "criterio": "Ver seleccion.csv y sección 1",
+  "unidades": "P d, a au, M y R terrestres, Teq K, masa estelar solar, errores relativos adimensionales"
+}

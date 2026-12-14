@@ -1,0 +1,10 @@
+# Python 3.12. SQLite viene con Python. Para el PDF editable se usa LaTeX por separado.
+numpy==1.26.4
+pandas==2.3.3
+matplotlib==3.10.7
+astropy==7.1.1
+astroquery==0.4.10
+jupyterlab>=4.3,<5
+ipykernel>=6.29,<8
+nbclient>=0.10,<0.11
+nbformat>=5.10,<6

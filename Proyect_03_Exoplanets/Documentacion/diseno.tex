@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage[a4paper,margin=21mm,top=23mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage{newtxtext,newtxmath,sourcesanspro,microtype,booktabs,tabularx,xcolor,fancyhdr,amsmath}
+\definecolor{ink}{HTML}{182A3E}
+\definecolor{sea}{HTML}{147765}
+\definecolor{warm}{HTML}{AA4E2E}
+\definecolor{rulecolor}{HTML}{A2B6BD}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{sea}OBSERVATORIO ASTRONÓMICO NACIONAL}
+\rhead{\sffamily\small\color{ink}Astrofísica Computacional}
+\lfoot{\sffamily\small\color{ink}Proyecto 3 · Exoplanetas · 2026-II}
+\rfoot{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\color{ink}
+\newcommand{\tit}[2]{{\sffamily\bfseries\color{sea}#1}\par\vspace{5pt}{\sffamily\bfseries\color{ink}\fontsize{28}{30}\selectfont#2\par}\vspace{7pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{sea}#1}\par}
+\newcommand{\cue}[2]{\sub{#1}\textbf{En el Atlas.} #2\par}
+\newcommand{\me}{M_{\oplus}}
+\newcommand{\re}{R_{\oplus}}

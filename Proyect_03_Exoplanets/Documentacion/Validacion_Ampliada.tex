@@ -1,0 +1,32 @@
+\input{diseno.tex}
+\begin{document}
+\tit{NOTA TÉCNICA · VALIDACIÓN AMPLIADA}{Predicción en anfitriones nuevos}
+La comparación usa la muestra principal de 1.479 planetas y el mismo objetivo para ambos modelos, $\log_{10}(R/\re)$. La validación principal divide los 1.208 anfitriones en cinco grupos y retiene un grupo por turno. El RMSE global pasa de 0,1880 a 0,1588 dex. Los dos tramos mejoran el RMSE de cada una de las cinco particiones.
+
+\sub{Separación retrospectiva por año de descubrimiento}
+Para cada año $c$, se calcula el primer año registrado de cada anfitrión en el censo completo de 6.032 planetas. El entrenamiento incluye planetas de la muestra principal descubiertos antes de $c$. La prueba incluye planetas de anfitriones cuyo primer planeta en el censo se descubrió desde $c$. Los planetas posteriores al corte de anfitriones conocidos quedan excluidos. Ningún anfitrión de prueba aparece en el entrenamiento.
+
+En cada corte se ajusta una potencia simple y una función continua por tramos. La malla de 81 candidatos al nudo usa los percentiles 10 y 90 de la masa en logaritmos en el entrenamiento. Cada candidato se ajusta por mínimos cuadrados y se selecciona el menor error de entrenamiento. El conjunto de prueba solo se usa para medir el RMSE final.
+
+\sub{Resultados por corte}
+\begin{tabularx}{\linewidth}{@{}lrrrrrrr@{}}
+\toprule
+Corte & Ajuste & Prueba & Anfitriones$^a$ & Excl.$^b$ & Único$^c$ & Tramos$^c$ & Mejora \\
+\midrule
+2021 & 952 & 515 & 448 & 12 & 0,1683 & 0,1185 & 29,58\,\% \\
+2022 & 1.044 & 417 & 370 & 18 & 0,1667 & 0,1206 & 27,65\,\% \\
+2023 & 1.134 & 332 & 303 & 13 & 0,1734 & 0,1230 & 29,09\,\% \\
+2024 & 1.245 & 227 & 210 & 7 & 0,1586 & 0,1129 & 28,83\,\% \\
+\bottomrule
+\end{tabularx}
+
+{\small $^a$ Anfitriones en prueba. $^b$ Planetas excluidos desde el corte de sistemas ya conocidos. $^c$ RMSE en dex. La mejora se calcula con los errores sin redondear.}
+
+\sub{Remuestreo pareado de los errores retenidos}
+Se agrupan por anfitrión los residuos de las cinco particiones, con la pareja de errores para cada planeta. Se remuestrean 1.208 anfitriones con reemplazo en cada una de 2.500 réplicas y se recalcula la reducción relativa del RMSE. Los percentiles 2,5 y 97,5 son 11,8\,\% y 19,5\,\%. El cálculo condiciona en las predicciones fuera de muestra ya estimadas. El bootstrap principal de 500 ajustes completos responde otra pregunta y sitúa el nudo entre 216 y $278\,\me$ en la muestra principal.
+
+\sub{Alcance y reproducción}
+La consulta del 5 de diciembre de 2026 combina datos disponibles en esa fecha para descubrimientos hasta 2025. Un corte por año de descubrimiento puede incluir revisiones publicadas después de esa fecha de corte. Los cuatro conjuntos de prueba se solapan. La comparación establece el comportamiento predictivo en estos datos bajo este protocolo.
+
+El cuaderno vuelve a ejecutar la prueba. También puedes correr \texttt{python3} \path{material/validacion_ampliada.py} desde la carpeta \texttt{Exoplanetas}. Los resultados quedan en \path{tablas/validacion_temporal.csv} y \path{tablas/validacion_ampliada.json}. Catálogo de origen \href{https://doi.org/10.26133/NEA13}{NASA Exoplanet Archive, PSCompPars}.
+\end{document}

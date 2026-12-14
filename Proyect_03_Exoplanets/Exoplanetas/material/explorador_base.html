@@ -1,0 +1,70 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exoplanetas · Laboratorio de masa y radio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:3vw;background:#f7fafb;color:#153448;font:17px/1.5 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{font-size:13px;letter-spacing:.08em;color:#00756c;font-weight:650;border-bottom:1px solid #b7cdd4;padding-bottom:14px}h1{font:600 clamp(26px,3.8vw,49px)/1.1 Georgia;margin:.6em 0 .35em}h2{font-size:22px}button,select,input{font:inherit;color:inherit}button,select{padding:7px 12px;border:1px solid #91adb7;background:white;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#163c52;color:white}nav{justify-content:start;margin:22px 0}main{background:white;padding:2.3vw;border:1px solid #d4e0e5;border-radius:8px}.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(240px,1fr);gap:24px}canvas,img{width:100%;display:block}canvas{height:clamp(330px,46vw,540px);touch-action:pan-y}aside{padding:0 12px}input[type=range]{width:100%;accent-color:#008577}small,footer{color:#496474;font-size:.86rem}strong{font-weight:680}.red{color:#b33f29}.green{color:#00756c}output{font-variant-numeric:tabular-nums}#detail{min-height:54px;background:#edf4f6;padding:12px}#question{border-left:4px solid #008577;padding-left:16px}footer{margin:20px 0}a{color:#006d65}#gallery img{max-height:64vh;object-fit:contain} @media(max-width:790px){.grid{grid-template-columns:1fr}body{font-size:15px}aside{padding:0}nav{gap:6px}button{font-size:14px}main{padding:14px}}
+</style>
+<header><span>ASTROFÍSICA COMPUTACIONAL &nbsp; / &nbsp; OAN</span><span>NASA EXOPLANET ARCHIVE &nbsp; · &nbsp; 1992–2025</span></header>
+<h1>¿Cuánto cambia el radio con la masa?</h1>
+<p>Compara dos leyes de potencia y examina cómo varía el ajuste cuando cambian los criterios de selección.</p>
+<nav><button id="labBtn" aria-pressed="true">Explorar modelos</button><button id="figBtn" aria-pressed="false">Recorrer las diez figuras</button></nav>
+<main id="lab">
+<div class="row"><label>Muestra <select id="sample"><option>Principal</option><option>Mayor precisión</option><option>Solo descubrimientos por tránsito</option></select></label><label><input type="checkbox" id="derived"> Mostrar también las masas derivadas</label></div>
+<p id="counts"></p>
+<div class="grid"><div><canvas id="plot" aria-label="Masa y radio en escalas logarítmicas, con una ley única y un ajuste por tramos"></canvas>
+<small>Azul, muestra seleccionada. Gris, masas derivadas opcionales que nunca entran en el ajuste. Línea discontinua, ley única. Línea roja, dos tramos. Pulsa un punto para identificarlo.</small>
+<p id="detail" aria-live="polite">Selecciona un planeta en el gráfico o búscalo por nombre.</p>
+<label>Buscar en la muestra <input id="find" list="names" placeholder="Ej. TRAPPIST-1 f"></label><datalist id="names"></datalist></div>
+<aside><h2>Predicción del radio</h2><label for="mass">Masa en unidades terrestres</label><input id="mass" type="range" step=".001" value="1"><strong><output id="massText"></output></strong>
+<p id="pred"></p><hr><h2>Validación por anfitrión</h2><p id="score"></p><small>Los errores se calculan fuera de muestra. Las curvas se ajustan después con toda la selección. Las predicciones son tendencias geométricas y no incluyen un intervalo individual.</small></aside></div>
+<p><strong>Para ensayar.</strong> Compara 10, 250 y 1.000 masas terrestres. Cambia al corte de precisión y explica qué parámetros se han vuelto a estimar. Activa las masas derivadas y distingue su procedencia.</p></main>
+<main id="gallery" hidden><div class="row"><button id="prev">← Anterior</button><select id="which" aria-label="Figura"></select><button id="next">Siguiente →</button></div><img id="pic" alt=""><p id="question"></p><small>Preguntas de ensayo para desarrollar tu propia interpretación. Las flechas del teclado también cambian la figura.</small></main>
+<footer>Datos de <a href="https://doi.org/10.26133/NEA13">PSCompPars</a>, consulta del 5 de diciembre de 2026. El corte de precisión exige errores relativos máximos del 30 % en masa y del 10 % en radio. La galería muestra la extracción de referencia.</footer>
+<script>
+const data=__PAYLOAD__, el=id=>document.getElementById(id), fmt=(v,n=2)=>Number(v).toLocaleString('es-CO',{maximumFractionDigits:n}),log=Math.log10;
+let id=0,rows=[],selected=null,points=[],index=0;
+const plot=el('plot'),ctx=plot.getContext('2d'),mass=el('mass');
+function choose(){
+ id=el('sample').selectedIndex; rows=data.rows.filter(r=>id===0||r[3+id]);selected=null;
+ const m=data.models[id],xx=rows.map(r=>log(r[1]));
+ mass.min=Math.min(...xx);mass.max=Math.max(...xx);
+ el('counts').textContent=rows.length+' planetas de '+m.estrellas+' anfitriones. Quiebre en '+fmt(m.Mb,1)+' masas terrestres. Pendientes de '+fmt(m.s1,3)+' y '+fmt(m.s2,3)+'.';
+ el('score').textContent='RMSE de '+fmt(m.RMSE_1,4)+' dex con una potencia y '+fmt(m.RMSE_2,4)+' dex con dos tramos. Reducción relativa del '+fmt(100*(1-m.RMSE_2/m.RMSE_1),1)+' %.';
+ el('names').replaceChildren(...rows.map(r=>{let o=document.createElement('option');o.value=r[0];return o}));
+ el('find').value='';el('detail').textContent='Selecciona un planeta en el gráfico o búscalo por nombre.';draw()
+}
+function draw(){
+ const m=data.models[id],u=+mass.value,k=log(m.Mb),single=x=>m.b0+m.s*x,dual=x=>m.b+m.s1*x+(m.s2-m.s1)*Math.max(0,x-k);
+ el('massText').textContent=fmt(10**u,3)+' M⊕';
+ el('pred').innerHTML='Ley única &nbsp; <b>'+fmt(10**single(u))+' R⊕</b><br><span class="red">Dos tramos &nbsp; <b>'+fmt(10**dual(u))+' R⊕</b></span>';
+ const w=plot.clientWidth,h=plot.clientHeight,d=window.devicePixelRatio||1;
+ plot.width=w*d;plot.height=h*d;ctx.scale(d,d);
+ const X=x=>49+(w-70)*(x+1.8)/6,Y=y=>h-50-(h-75)*(y+.65)/2.75;
+ function line(x,y,a,b,c,l=1,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=c;ctx.lineWidth=l;ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke();ctx.setLineDash([])}
+ ctx.fillStyle='#243f50';ctx.font='13px system-ui';ctx.textAlign='center';
+ for(let j=-1;j<=4;j++){line(X(j),25,X(j),h-50,'#e0ebef');ctx.fillText(fmt(10**j),X(j),h-28)}
+ for(let v of [.3,1,3,10,30,100]){line(49,Y(log(v)),w-21,Y(log(v)),'#e0ebef');ctx.fillText(fmt(v),23,Y(log(v))+4)}
+ ctx.fillText('Masa [M⊕]',w/2,h-4);ctx.fillText('Radio [R⊕]',73,13);
+ points=[];
+ function dot(r,c,rad){let a=X(log(r[1])),b=Y(log(r[2]));ctx.fillStyle=c;ctx.beginPath();ctx.arc(a,b,rad,0,7);ctx.fill();points.push([a,b,r])}
+ if(el('derived').checked)data.derived.forEach(r=>dot(r,'#84919c77',2));
+ rows.forEach(r=>dot(r,'#15578766',2.3));
+ let a=+mass.min,b=+mass.max;
+ line(X(k),25,X(k),h-50,'#78909c',1,[3,4]);
+ line(X(a),Y(single(a)),X(b),Y(single(b)),'#122939',2,[7,4]);
+ for(let [i,j] of [[a,k],[k,b]])line(X(i),Y(dual(i)),X(j),Y(dual(j)),'#bf412b',3);
+ line(X(u),25,X(u),h-50,'#00796d',1.5);
+ for(let f of [single,dual]){ctx.beginPath();ctx.arc(X(u),Y(f(u)),5,0,7);ctx.fillStyle='#008577';ctx.fill()}
+ if(selected){ctx.beginPath();ctx.arc(X(log(selected[1])),Y(log(selected[2])),8,0,7);ctx.strokeStyle='#d08c14';ctx.lineWidth=3;ctx.stroke()}
+}
+function select(r){if(!r)return;selected=r;el('detail').textContent=r[0]+'  ·  '+fmt(r[1],4)+' M⊕  ·  '+fmt(r[2],4)+' R⊕  ·  '+r[3]+(r.length===4?'  ·  masa derivada, fuera del ajuste':'');mass.value=log(r[1]);draw()}
+plot.onclick=e=>{let best=196,r=null;for(let [a,b,v] of points){let d=(a-e.offsetX)**2+(b-e.offsetY)**2;if(d<best){best=d;r=v}}select(r)};
+el('find').onchange=e=>select(rows.find(r=>r[0].toLowerCase()===e.target.value.trim().toLowerCase()));
+el('sample').onchange=choose;mass.oninput=draw;el('derived').onchange=()=>{if(selected&&selected.length===4){selected=null;el('detail').textContent='Selecciona un planeta.'}draw()};
+function mode(g){el('lab').hidden=g;el('gallery').hidden=!g;el('labBtn').setAttribute('aria-pressed',!g);el('figBtn').setAttribute('aria-pressed',g);if(!g)draw();else slide(index)}
+el('labBtn').onclick=()=>mode(false);el('figBtn').onclick=()=>mode(true);
+data.figures.forEach(([name],i)=>el('which').add(new Option(name,i)));
+function slide(i){index=(i+10)%10;el('which').value=index;let [name,q,img]=data.figures[index];el('pic').src='data:image/png;base64,'+img;el('pic').alt=name;el('question').textContent=q}
+el('prev').onclick=()=>slide(index-1);el('next').onclick=()=>slide(index+1);el('which').onchange=e=>slide(+e.target.value);
+window.addEventListener('keydown',e=>{if(!el('gallery').hidden&&e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))slide(index+(e.key==='ArrowLeft'?-1:1))});
+window.addEventListener('resize',()=>{if(!el('lab').hidden)draw()});choose();
+</script></html>

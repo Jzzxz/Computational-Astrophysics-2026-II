@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage[margin=21mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{newtxtext,newtxmath,sourcesanspro,microtype,graphicx,booktabs,xcolor,fancyhdr,amsmath}
+\definecolor{ink}{HTML}{163449}\definecolor{sea}{HTML}{00796D}\definecolor{note}{HTML}{934128}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\input{material/discusion.tex}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{sea}OBSERVATORIO ASTRONÓMICO NACIONAL}
+\rhead{\sffamily\small Astrofísica Computacional \enspace / \enspace 2026-II}
+\lfoot{\sffamily\small\color{ink}NASA Exoplanet Archive \enspace / \enspace PSCompPars \enspace / \enspace \Estado}
+\rfoot{\sffamily\thepage\enspace /\enspace 5}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\tit}[2]{\noindent{\sffamily\bfseries\color{sea}#1}\par\vspace{2pt}{\sffamily\bfseries\color{ink}\fontsize{22}{24}\selectfont #2\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\capf}[2]{\par{\sffamily\small\color{ink}\textbf{Figura #1.} #2\par}}
+\newcommand{\pic}[2][.87]{\par\centerline{\includegraphics[width=#1\linewidth]{figuras/#2.pdf}}}
+\newcommand{\pend}[1]{\par{\color{note}\sffamily\small\textbf{Discusión del estudiante pendiente.} #1\par}}
+\newcommand{\me}{M_{\oplus}}\newcommand{\re}{R_{\oplus}}
+\begin{document}
+\tit{01 \enspace / \enspace PREGUNTA Y MUESTRA}{¿Basta una ley de potencia para describir el radio de un exoplaneta?}
+{\sffamily\color{sea}\Autor\enspace · \enspace Universidad Nacional de Colombia}\par
+\sub{Resumen}
+Se comparan dos predictores del radio a partir de la masa en 1.479 planetas de 1.208 anfitriones. Al reservar sistemas completos para evaluar las predicciones, la raíz del error cuadrático medio (RMSE) pasa de 0,1880 a 0,1588 dex al permitir dos pendientes. La masa de cambio estimada pasa de 249 a 171 masas terrestres cuando se restringen los errores publicados. El análisis distingue la predicción fuera de muestra, la variabilidad del ajuste y su sensibilidad a la selección.
+\sub{Introducción}
+Para una esfera de densidad media $\bar\rho$, la identidad $M=4\pi R^3\bar\rho/3$ da $R\propto M^{1/3}$ si la densidad permanece constante. Una ley $R\propto M^s$ permite contrastar ese referente con una población de densidades diversas. Chen y Kipping [3] estiman varios regímenes con un modelo probabilístico. Otegi y colaboradores [4] estudian planetas por debajo de $120\,\me$. Aquí la pregunta es predictiva. ¿Cuánto se gana al estimar una segunda pendiente cuando se evalúan sistemas que no participaron en el ajuste?
+\sub{Del catálogo a las mediciones}
+La consulta TAP del 5 de diciembre de 2026 seleccionó descubrimientos hasta 2025 en PSCompPars [1], sin recorte de cielo. La primera y última fechas de descubrimiento representadas son 1992 y 2025. Los valores reflejan revisiones posteriores al descubrimiento. La base SQLite enlaza planeta, anfitrión, método y solución. Conserva por fila los parámetros estelares porque siete anfitriones presentan más de una clasificación espectral.
+\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+\textbf{Corte acumulado}&\textbf{Planetas}&\textbf{\% inicial}\\\midrule
+Consulta de confirmados&6.090&100,0\\
+Sin controversia marcada y con identificadores&6.032&99,0\\
+Masa y radio positivos, sin límites unilaterales&5.780&94,9\\
+Procedencia admitida en ambas magnitudes&1.504&24,7\\
+Errores bilaterales válidos (ajuste principal)&1.479&24,3\\
+Corte adicional de precisión (sensibilidad)&1.069&17,6\\\bottomrule
+\end{tabular*}\end{center}
+{\small\sffamily\textbf{Tabla 1.} Cada fila conserva un subconjunto de la anterior. Para los recuentos por método se usan los 6.032 objetos de la segunda fila. Las figuras descriptivas exigen solo las variables necesarias en cada caso.}
+\newpage
+\tit{02 \enspace / \enspace SELECCIÓN OBSERVACIONAL}{Qué planetas entran en cada comparación}
+\par\noindent\includegraphics[width=.49\linewidth]{figuras/metodos.pdf}\hfill\includegraphics[width=.49\linewidth]{figuras/tiempo.pdf}
+\capf{1}{Método de descubrimiento y recuentos acumulados. Cada planeta cuenta una vez. Los siete métodos minoritarios se agrupan en gris. En 2016 el archivo sitúa 1.501 descubrimientos.}
+El tránsito representa el 74,6\,\% del censo y el 96,1\,\% del ajuste. De los 1.126 descubrimientos por velocidad radial, 26 pasan los cortes del ajuste. Para una órbita circular orientada al azar, la probabilidad geométrica de tránsito es aproximadamente $(R_\star+R_p)/a$. La profundidad, sin dilución ni oscurecimiento al limbo y para tránsito completo, se aproxima por $(R_p/R_\star)^2$ [2]. El catálogo combina búsquedas con distintas cadencias, duraciones y poblaciones objetivo. Carecemos de un denominador común de estrellas observadas y de una función de detección por búsqueda.
+\par\noindent\includegraphics[width=.49\linewidth]{figuras/periodo.pdf}\hfill\includegraphics[width=.49\linewidth]{figuras/temperatura.pdf}
+\capf{2}{A la izquierda, 4.542 periodos y radios con referencia de radio admitida. El gris identifica 132 temperaturas ausentes. A la derecha, 5.575 temperaturas puntuales en intervalos de 100 K. El color distingue las tres zonas y respeta los cortes de 273 y 373 K incluso dentro de una barra.}
+\sub{Temperatura y clase espectral}
+Con redistribución uniforme, órbita circular y albedo de Bond $A_B$, el balance radiativo ideal da $T_{eq}=T_\star\sqrt{R_\star/(2a)}(1-A_B)^{1/4}$. El histograma usa los valores del archivo. Hay 350 en $[273,373)$ K y 457 filas sin temperatura puntual. Una temperatura de equilibrio por sí sola no determina la presión ni la temperatura superficial.
+ 
+En los 1.171 pares de radio y clase admitidos, las medianas de F, G, K y M son 14,04, 6,86, 2,88 y 1,98 $\re$, respectivamente. En 2.909 de los 4.520 anfitriones falta el tipo en todas sus filas. Las cajas completas y los tamaños de grupo se presentan en el panel adjunto.
+\Seleccion
+\newpage
+\tit{03 \enspace / \enspace MÉTODOS}{Cómo se compara una potencia con dos tramos}
+\pic[.76]{procedencia}
+\capf{3}{En rojo aparecen masas que el propio archivo deriva de una relación con el radio. En azul se muestran los pares admitidos para ajustar. Se omiten otras procedencias. La separación se hace con etiquetas y referencias antes de construir las particiones.}
+De los 6.032 registros, 2.840 llevan la etiqueta de masa derivada de una relación masa--radio. Incluirlos permitiría recuperar en parte la regla con la que se completó la tabla [1]. Se exige la etiqueta \texttt{Mass}, se excluyen masas mínimas $M\sin i$ y se descartan referencias vacías o marcadas como calculadas por el archivo en cualquiera de los ejes. Las estimaciones publicadas aún pueden depender de modelos compartidos.
+\sub{Estimación por mínimos cuadrados}
+Sean $x=\log_{10}(M_p/\me)$ e $y=\log_{10}(R_p/\re)$. Se comparan las funciones
+\[
+ f_1(x)=b+sx,\qquad f_2(x)=b+s_1 x+(s_2-s_1)\max(0,x-k).
+\]
+La segunda es continua en $k$. Para cada uno de 81 nudos equiespaciados entre los percentiles 10 y 90 de $x$, se resuelve un problema lineal de mínimos cuadrados y se conserva el menor error. En la muestra completa, usar 41, 161 o 321 puntos reproduce el nudo a la precisión indicada. Cada planeta recibe el mismo peso. El ajuste trata la masa como conocida y estima una tendencia en logaritmos.
+\sub{Dos cálculos con objetivos distintos}
+Para medir predicción se dividen los anfitriones en cinco grupos. Cada turno reserva uno y vuelve a buscar el nudo en los otros cuatro. Para estimar incertidumbre se remuestrean 1.208 anfitriones con reemplazo en 500 réplicas, manteniendo sus planetas juntos. Los percentiles del remuestreo condicionan en la selección observada. No propagan toda la incertidumbre instrumental ni corrigen incompletitud.
+\newpage
+\tit{04 \enspace / \enspace RESULTADOS}{Error de predicción y estabilidad del ajuste}
+\pic[.82]{masa}
+\capf{4}{Ajustes sobre los 1.479 pares admitidos. La banda muestra los percentiles puntuales 2,5 y 97,5 de la tendencia remuestreada. El trazo vertical sitúa el nudo. La dispersión de objetos individuales se evalúa por separado en la figura 5.}
+En la ley única, $b=0{,}112$ y $s=0{,}375$. En el modelo continuo, $b=-0{,}006$ y las pendientes son $0{,}479$ y $-0{,}009$. Sus intervalos bootstrap son $[0{,}460,0{,}499]$ y $[-0{,}050,0{,}035]$. Para el nudo se obtiene $249\,\me$ con intervalo $[216,278]\,\me$. El coeficiente de Pearson entre logaritmos de masa y radio es 0,882 en las 1.435 filas completas de la matriz.
+\begin{center}\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Muestra & Planetas & Anfitriones & $M_b/\me$ & RMSE único & RMSE tramos\\\midrule
+Principal &1.479&1.208&249&0,1880&0,1588\\
+Mayor precisión &1.069&934&171&0,1644&0,1137\\
+Solo tránsito &1.421&1.167&259&0,1865&0,1585\\\bottomrule
+\end{tabular*}\end{center}
+{\small\sffamily\textbf{Tabla 2.} Errores en dex sobre predicciones retenidas. En la segunda fila, el mayor semiancho publicado dividido por el valor central debe ser como máximo 30\,\% en masa y 10\,\% en radio. Cada fila vuelve a estimar sus modelos y sus particiones.}
+\sub{Comparación dentro de cada muestra}
+En la muestra principal, el RMSE baja un 15,5\,\% y el error absoluto medio pasa de 0,1470 a 0,1095 dex. El RMSE es menor con dos tramos en las cinco particiones. El nudo del subconjunto de mayor precisión queda fuera del intervalo bootstrap de la muestra principal. Los subconjuntos se solapan y difieren en composición.
+\Modelo
+\newpage
+\tit{05 \enspace / \enspace DISCUSIÓN}{Residuos, consistencia orbital y conclusiones}
+\par\noindent\includegraphics[width=.49\linewidth]{figuras/residuos.pdf}\hfill\includegraphics[width=.49\linewidth]{figuras/kepler.pdf}
+\capf{5}{Izquierda, residuo observado menos predicho en logaritmos. Cada punto resume un decil de masa mediante la mediana. Las franjas cubren los percentiles 16 y 84. Derecha, diferencia porcentual del semieje catalogado respecto al reconstruido, con escala lineal cerca de cero.}
+\sub{Control con la tercera ley de Kepler}
+En los sistemas registrados con una estrella, se reconstruye $a_K$ en au con $a_K^3\simeq(M_\star+M_p/332946)(P/365{,}25)^2$, usando masa estelar en unidades solares, planetaria en terrestres y periodo en días. En 1.216 filas, la mediana de $100|a/a_K-1|$ es 0,164\,\% y el percentil 90 es 4,05\,\%. Para KOI-2513.01 se obtienen 0,136 au frente a 0,500 au catalogadas. Las referencias deben cotejarse antes de atribuir la diferencia. Si el semieje procede de la misma ley, el contraste solo evalúa consistencia interna.
+\sub{Conclusiones y siguiente prueba}
+\Conclusiones
+\sub{Datos, literatura y reproducibilidad}
+{\small
+[1] NASA Exoplanet Archive. \emph{Planetary Systems Composite Parameters}. Caltech/IPAC. Consulta del 5 de diciembre de 2026. \href{https://doi.org/10.26133/NEA13}{doi.org/10.26133/NEA13}. \href{https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html}{Reglas de cálculo del archivo}.\par
+[2] Winn, J. N. (2010). Transits and occultations. En S. Seager (ed.), \emph{Exoplanets}, pp. 55--77. University of Arizona Press. \href{https://arxiv.org/abs/1001.2010}{arXiv:1001.2010}.\par
+[3] Chen, J. y Kipping, D. (2017). Probabilistic forecasting of the masses and radii of other worlds. \emph{ApJ}, 834, 17. \href{https://doi.org/10.3847/1538-4357/834/1/17}{doi.org/10.3847/1538-4357/834/1/17}.\par
+[4] Otegi, J. F., Bouchy, F. y Helled, R. (2020). Revisited mass--radius relations for exoplanets below 120 $M_\oplus$. \emph{A\&A}, 634, A43. \href{https://doi.org/10.1051/0004-6361/201936482}{doi.org/10.1051/0004-6361/201936482}.\par
+El cuaderno documenta Python, SQLite, NumPy, pandas, Matplotlib y la consulta opcional mediante Astroquery (\href{https://doi.org/10.3847/1538-3881/aafc33}{Ginsburg et al., 2019}). Se utilizó asistencia de IA para código, gráficos, comprobaciones y redacción técnica. \Estado.}
+\end{document}
